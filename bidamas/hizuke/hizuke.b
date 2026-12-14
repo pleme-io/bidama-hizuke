@@ -162,7 +162,7 @@ year_of: Named accessors, so a caller never has to remember that month is index 
     year_of([2024, 2, 29]) #=> 2024
 """
 def year_of(dt)
-  dt[0]
+  retsu::first(dt)
 end
 
 @doc """
