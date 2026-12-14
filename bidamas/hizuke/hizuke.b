@@ -157,24 +157,6 @@ def from_day_number(n)
 end
 
 @doc """
-year_of: Named accessors, so a caller never has to remember that month is index 1.
-
-    first([2024, 2, 29]) #=> 2024
-"""
-def first(dt)
-  retsu::first(dt)
-end
-
-@doc """
-month_of: calendar month of a date.
-
-    month_of([2024, 2, 29]) #=> 2
-"""
-def month_of(dt)
-  dt[1]
-end
-
-@doc """
 day_of: day of the month of a date.
 
     day_of([2024, 2, 29]) #=> 29
@@ -212,7 +194,7 @@ every date-returning function here hands back exactly what this takes.
     shift_days([2024, 2, 27], 40) #=> [2024, 4, 7]
 """
 def shift_days(dt, n)
-  add_days(first(dt), month_of(dt), day_of(dt), n)
+  add_days(retsu::first(dt), second(dt), day_of(dt), n)
 end
 
 @doc """
@@ -589,7 +571,7 @@ weekday-of-month rules can be printed without being taken apart first.
     format_iso_date(easter(2024)) #=> "2024-03-31"
 """
 def format_iso_date(dt)
-  format_iso(first(dt), month_of(dt), day_of(dt))
+  format_iso(retsu::first(dt), second(dt), day_of(dt))
 end
 
 @doc """
@@ -722,8 +704,8 @@ test "next_day and prev_day step over the month and year seams"
 end
 
 test "date accessors name the three slots"
-  assert first([2024, 2, 29]) == 2024
-  assert month_of([2024, 2, 29]) == 2
+  assert retsu::first([2024, 2, 29]) == 2024
+  assert second([2024, 2, 29]) == 2
   assert day_of([2024, 2, 29]) == 29
 end
 
@@ -844,8 +826,8 @@ test "every ISO week number is in range, all year"
     filter(
       fn(n)
         iso_week(
-          first(from_day_number(n)),
-          month_of(from_day_number(n)),
+          retsu::first(from_day_number(n)),
+          second(from_day_number(n)),
           day_of(from_day_number(n))
         ) > 0
       end,
@@ -856,8 +838,8 @@ test "every ISO week number is in range, all year"
     filter(
       fn(n)
         iso_week(
-          first(from_day_number(n)),
-          month_of(from_day_number(n)),
+          retsu::first(from_day_number(n)),
+          second(from_day_number(n)),
           day_of(from_day_number(n))
         ) < 54
       end,
@@ -944,7 +926,7 @@ test "Easter obeys its own invariants for two centuries"
   # correction table were wrong anywhere, some year would land off a Sunday.
   assert size(
     filter(
-      (yy) -> day_of_week(yy, month_of(easter(yy)), day_of(easter(yy))) == 0,
+      (yy) -> day_of_week(yy, second(easter(yy)), day_of(easter(yy))) == 0,
       range(1900, 2100)
     )
   ) == 200
@@ -952,16 +934,10 @@ test "Easter obeys its own invariants for two centuries"
   assert size(
     filter(
       fn(yy)
-        compare_dates(yy, 3, 22, yy, month_of(easter(yy)), day_of(easter(yy))) <
+        compare_dates(yy, 3, 22, yy, second(easter(yy)), day_of(easter(yy))) <
           1 and
-          compare_dates(
-            yy,
-            month_of(easter(yy)),
-            day_of(easter(yy)),
-            yy,
-            4,
-            25
-          ) < 1
+          compare_dates(yy, second(easter(yy)), day_of(easter(yy)), yy, 4, 25) <
+            1
       end,
       range(1900, 2100)
     )
@@ -978,7 +954,7 @@ test "ordinal day round-trips through its own year"
   # And it really is ordinal_day's inverse, not merely close to it.
   assert ordinal_day(
     2024,
-    month_of(date_from_ordinal(2024, 200)),
+    second(date_from_ordinal(2024, 200)),
     day_of(date_from_ordinal(2024, 200))
   ) == 200
 end
