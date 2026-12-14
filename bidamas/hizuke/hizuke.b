@@ -159,9 +159,9 @@ end
 @doc """
 year_of: Named accessors, so a caller never has to remember that month is index 1.
 
-    year_of([2024, 2, 29]) #=> 2024
+    first([2024, 2, 29]) #=> 2024
 """
-def year_of(dt)
+def first(dt)
   retsu::first(dt)
 end
 
@@ -212,7 +212,7 @@ every date-returning function here hands back exactly what this takes.
     shift_days([2024, 2, 27], 40) #=> [2024, 4, 7]
 """
 def shift_days(dt, n)
-  add_days(year_of(dt), month_of(dt), day_of(dt), n)
+  add_days(first(dt), month_of(dt), day_of(dt), n)
 end
 
 @doc """
@@ -589,7 +589,7 @@ weekday-of-month rules can be printed without being taken apart first.
     format_iso_date(easter(2024)) #=> "2024-03-31"
 """
 def format_iso_date(dt)
-  format_iso(year_of(dt), month_of(dt), day_of(dt))
+  format_iso(first(dt), month_of(dt), day_of(dt))
 end
 
 @doc """
@@ -722,7 +722,7 @@ test "next_day and prev_day step over the month and year seams"
 end
 
 test "date accessors name the three slots"
-  assert year_of([2024, 2, 29]) == 2024
+  assert first([2024, 2, 29]) == 2024
   assert month_of([2024, 2, 29]) == 2
   assert day_of([2024, 2, 29]) == 29
 end
@@ -844,7 +844,7 @@ test "every ISO week number is in range, all year"
     filter(
       fn(n)
         iso_week(
-          year_of(from_day_number(n)),
+          first(from_day_number(n)),
           month_of(from_day_number(n)),
           day_of(from_day_number(n))
         ) > 0
@@ -856,7 +856,7 @@ test "every ISO week number is in range, all year"
     filter(
       fn(n)
         iso_week(
-          year_of(from_day_number(n)),
+          first(from_day_number(n)),
           month_of(from_day_number(n)),
           day_of(from_day_number(n))
         ) < 54

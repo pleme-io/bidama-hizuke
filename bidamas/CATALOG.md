@@ -31,7 +31,7 @@ hizuke (日付) — the proleptic Gregorian calendar, as arithmetic.
 | `hizuke::day_name(w)` |  |  |  |  |
 | `hizuke::to_day_number(y, m, d)` |  |  |  | to_day_number: A serial day number: 0001-01-01 is day 1, counting proleptic Gregorian days |
 | `hizuke::from_day_number(n)` |  |  |  | from_day_number: The exact inverse of to_day_number, as [year, month, day]. |
-| `hizuke::year_of(dt)` |  |  |  | year_of: Named accessors, so a caller never has to remember that month is index 1. |
+| `hizuke::first(dt)` |  | yes |  | year_of: Named accessors, so a caller never has to remember that month is index 1. |
 | `hizuke::month_of(dt)` |  |  |  | month_of: calendar month of a date. |
 | `hizuke::day_of(dt)` |  |  |  | day_of: day of the month of a date. |
 | `hizuke::days_between(y1, m1, d1, y2, m2, d2)` |  |  |  | days_between: Positive when the SECOND date is the later one, matching how "days between |
